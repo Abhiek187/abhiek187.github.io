@@ -1,4 +1,4 @@
-import React, { useState, useEffect, createRef, useRef } from "react";
+import React, { useState, useEffect, useRef, createRef } from "react";
 import ButtonGroup from "react-bootstrap/ButtonGroup";
 import Form from "react-bootstrap/Form";
 import FormCheck from "react-bootstrap/FormCheck";
@@ -24,34 +24,38 @@ const App: React.FC = () => {
   const [transition, setTransition] = useState<Transition>(
     Transition.SlideLeft
   );
-  const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const [isDarkMode, setIsDarkMode] = useState<boolean>(prefersDark);
+  const [isDarkMode, setIsDarkMode] = useState<boolean>(
+    () => window.matchMedia("(prefers-color-scheme: dark)").matches
+  );
+  // eslint-disable-next-line @eslint-react/no-create-ref
   const nodeRef = createRef<HTMLDivElement>(); // removes the need for CSSTransition to call findDOMNode
   const location = useLocation();
 
   // DOM elements
-  const navbar = useRef<HTMLDivElement>(null);
-  const linkAbout = useRef<HTMLAnchorElement>(null);
-  const linkProjects = useRef<HTMLAnchorElement>(null);
-  const linkContact = useRef<HTMLAnchorElement>(null);
+  const navbarRef = useRef<HTMLDivElement>(null);
+  const linkAboutRef = useRef<HTMLAnchorElement>(null);
+  const linkProjectsRef = useRef<HTMLAnchorElement>(null);
+  const linkContactRef = useRef<HTMLAnchorElement>(null);
 
-  const currentYear = new Date().getFullYear();
+  const [currentYear] = useState(() => new Date().getFullYear());
 
   useEffect(() => {
-    if (navbar.current === null) return;
-    let navPosition: number = navbar.current.offsetTop;
+    if (navbarRef.current === null) return;
+    let navPosition: number = navbarRef.current.offsetTop;
 
     window.onscroll = () => {
       // If the scroll position is beyond the navbar, make it sticky
-      if (navbar.current === null) return;
+      if (navbarRef.current === null) return;
       // Don't set navPosition to 0
       navPosition =
-        navbar.current.offsetTop === 0 ? navPosition : navbar.current.offsetTop;
+        navbarRef.current.offsetTop === 0
+          ? navPosition
+          : navbarRef.current.offsetTop;
 
       if (window.scrollY >= navPosition) {
-        navbar.current.classList.add(styles.sticky);
+        navbarRef.current.classList.add(styles.sticky);
       } else {
-        navbar.current.classList.remove(styles.sticky);
+        navbarRef.current.classList.remove(styles.sticky);
       }
     };
   }, []); // only componentDidMount()
@@ -126,18 +130,18 @@ const App: React.FC = () => {
         // role is implied by <nav> as "navigation", not "group"
         role=""
         className={`${styles.links} container-fluid`}
-        ref={navbar}
+        ref={navbarRef}
       >
         {/* Redirect routes without reloading the browser */}
         <NavLink
           to="about"
           className="links-about btn btn-danger"
-          ref={linkAbout}
+          ref={linkAboutRef}
           onClick={() => {
             changeTransition(Page.About);
-            linkAbout.current?.classList.add("active");
-            linkProjects.current?.classList.remove("active");
-            linkContact.current?.classList.remove("active");
+            linkAboutRef.current?.classList.add("active");
+            linkProjectsRef.current?.classList.remove("active");
+            linkContactRef.current?.classList.remove("active");
           }}
         >
           About
@@ -145,12 +149,12 @@ const App: React.FC = () => {
         <NavLink
           to="projects"
           className="links-projects btn btn-warning"
-          ref={linkProjects}
+          ref={linkProjectsRef}
           onClick={() => {
             changeTransition(Page.Projects);
-            linkAbout.current?.classList.remove("active");
-            linkProjects.current?.classList.add("active");
-            linkContact.current?.classList.remove("active");
+            linkAboutRef.current?.classList.remove("active");
+            linkProjectsRef.current?.classList.add("active");
+            linkContactRef.current?.classList.remove("active");
           }}
         >
           Projects
@@ -158,12 +162,12 @@ const App: React.FC = () => {
         <NavLink
           to="contact"
           className="links-contact btn btn-success"
-          ref={linkContact}
+          ref={linkContactRef}
           onClick={() => {
             changeTransition(Page.Contact);
-            linkAbout.current?.classList.remove("active");
-            linkProjects.current?.classList.remove("active");
-            linkContact.current?.classList.add("active");
+            linkAboutRef.current?.classList.remove("active");
+            linkProjectsRef.current?.classList.remove("active");
+            linkContactRef.current?.classList.add("active");
           }}
         >
           Contact

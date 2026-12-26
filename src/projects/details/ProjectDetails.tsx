@@ -4,7 +4,7 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import React, { createRef, useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Badge from "react-bootstrap/Badge";
 import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
@@ -45,7 +45,7 @@ const ProjectDetails: React.FC<ProjectDetailsProps> = ({
   );
   const navigate = useNavigate();
   const locationState = useLocation().state as LocationStateProps | null;
-  const videoRef = createRef<HTMLVideoElement>();
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     document.title = `Abhishek Chaudhuri - Project: ${

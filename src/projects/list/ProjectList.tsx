@@ -47,7 +47,7 @@ const ProjectList: React.FC<ProjectListProps> = ({
 }) => {
   // Set the type of the imported JSON
   const [projects, setProjects] = useState(projectData as ProjectsJSON);
-  const fetchedStats = useRef<boolean>(false);
+  const fetchedStatsRef = useRef<boolean>(false);
 
   // Save a reference to each project list
   const projectsListRef = useRef(
@@ -141,9 +141,9 @@ const ProjectList: React.FC<ProjectListProps> = ({
     }
 
     // Only fetch the stats once when the component loads
-    if (!fetchedStats.current) {
+    if (!fetchedStatsRef.current) {
       void getGithubStats();
-      fetchedStats.current = true;
+      fetchedStatsRef.current = true;
     }
   }, [getGithubStats, isDarkMode]);
 
