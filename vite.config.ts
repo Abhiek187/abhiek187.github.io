@@ -11,11 +11,6 @@ export default defineConfig({
   build: {
     outDir: "build", // dist by default
   },
-  resolve: {
-    alias: {
-      "node-fetch": "isomorphic-fetch",
-    },
-  },
   plugins: [
     react(),
     VitePWA({

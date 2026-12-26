@@ -12,7 +12,6 @@
     "@fortawesome/react-fontawesome": "^3.5.0",
     "@octokit/core": "^7.0.8",
     "bootstrap": "^5.3.9",
-    "isomorphic-fetch": "^3.0.0",
     "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
     "react-dom": "^19.3.1",
